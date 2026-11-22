@@ -18,6 +18,7 @@ export default defineConfig({
         audioanalyzerAIView: resolve(__dirname, 'src/audioanalyzerAIView.jsx'),
         //characterAIView: resolve(__dirname, 'src/characterAIView.jsx'),
         lightbulbAIView: resolve(__dirname, 'src/lightbulbAIView.jsx'),
+        myrubricAIView: resolve(__dirname, 'src/myrubricAIView.jsx'),
         speechAIView: resolve(__dirname, 'src/speechAIView.jsx'),
         systemprompteditorView: resolve(__dirname, 'src/systemprompteditorView.jsx'),
         systemprompttestingAIView: resolve(__dirname, 'src/systemprompttestingAIView.jsx'),

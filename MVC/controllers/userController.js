@@ -1,5 +1,6 @@
 const UserService = require('../services/userService');
 
+
 class UserController {
 
   constructor() {
@@ -10,32 +11,23 @@ class UserController {
   async listUsers(req, res, next) {
 
     try {
-      
-      // We retrieve the data via the Service class
-      const showActive = req.query.active !== 'false';
-      const users = await this.userService.getUsersForList(showActive);
+    
+      const isActive = req.query.active !== undefined ? req.query.active === 'true' : true;
 
-      // If React makes the request using fetch(), we return only the data in JSON format
-      if (req.headers.accept && req.headers.accept.includes('application/json')) {
+      const users = await this.userService.getUsersForList(isActive);
 
-        return res.json({ 
-          usersList: users, 
-          showingActive: showActive 
-        });
+      if (req.get('Accept') === 'application/json') {
+        return res.json({ usersList: users });
       }
 
-      // If it is the first visit from the browser, we render the view
+      // Display the users view (si se abre desde el navegador)
       res.render('userView', { 
-        title: 'Users - My Testing Web Site',
-        usersList: users,
-        showingActive: showActive
+        title: 'UserList - My Testing Web Site',
+        usersList: users 
       });
 
     } catch (error) {
-        // The next function is a built-in Express tool. 
-        // By passing the error parameter to it, Express halts the normal execution of the current route 
-        // and jumps directly to the error-handling middleware configured at the end of app.js.
-        next(error); 
+      next(error); 
     }
   }
 }

@@ -58,9 +58,6 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files (CSS, images, client-side JS) from the 'public' folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// To have /react point directly to frontend/public:
-app.use('/react', express.static(path.join(__dirname, 'frontend', 'public')));
-
 // We enable the template system (Layouts) to have a common base design.
 app.use(expressLayouts); 
 
@@ -81,6 +78,13 @@ app.use('/', WebRoutes);
 // The AJAX routes (classes that return res.json) managed via an ApiRoyes.js file located within ./routes
 const ApiRoutes = require('./routes/ApiRoutes');
 app.use('/api', ApiRoutes); 
+
+const ApiIAgentRoutes = require('./routes/ApiIAgentRoutes');
+app.use('/api/iagent', ApiIAgentRoutes); 
+
+const ApiAudioScribeRoutes = require('./routes/ApiAudioScribeRoutes');
+app.use('/api/audioscribe', ApiAudioScribeRoutes); 
+
 
 // Servir tus archivos públicos habituales (CSS, imágenes, model.glb)
 app.use(express.static(path.join(__dirname, 'public')));

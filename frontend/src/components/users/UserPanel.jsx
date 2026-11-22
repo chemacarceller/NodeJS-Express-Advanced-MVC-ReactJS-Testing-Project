@@ -10,22 +10,23 @@ export default function UserPanel({ initialUsers = [], initialShowingActive = tr
     setLoading(true);
 
     try {
-      const response = await fetch(`/users?active=${nextStatus}`, {
+      const response = await fetch(`http://localhost:4503/users?active=${nextStatus}`, {
         headers: {
           'Accept': 'application/json'
         }
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
       const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || `HTTP error! status: ${response.status}`);
+      }
 
       setUsers(Array.isArray(data.usersList) ? data.usersList : []);
       setShowingActive(nextStatus);
     } catch (error) {
       console.error('Error while requesting users from the server:', error);
+      setUsers([]);
     } finally {
       setLoading(false);
     }

@@ -55,7 +55,7 @@ export function useAgentSession({
 
         intervalId = setInterval(async () => {
           try {
-            const res = await fetch('/api/client/expired-session-consult', {
+            const res = await fetch('/api/iagent/expired-session-consult', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ sessionId: currentId }),

@@ -5,7 +5,7 @@ import '../public/css/lightbulbAI.css';
 
 import '../public/js/lightbulbAI.js';
 
-function SystemPromptEditorView() {
+function LightBulbAIView() {
 
   const data = window.__INITIAL_DATA__ || {};
   if (data.title) document.title = data.title;
@@ -17,6 +17,6 @@ function SystemPromptEditorView() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <SystemPromptEditorView />
+    <LightBulbAIView />
   </React.StrictMode>
 );
