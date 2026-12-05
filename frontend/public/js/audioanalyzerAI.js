@@ -1,3 +1,3 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("Testing audioanalyzer.js... " + Math.floor(Math.random() * 100000));
+    console.log("Testing audioanalyzerAI.js... " + Math.floor(Math.random() * 100000));
 });

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function UserPanel({ initialUsers = [], initialShowingActive = true }) {
+export default function UserPanel({ initialUsers = [], initialShowingActive = true, THIS_URL }) {
   const [users, setUsers] = useState(initialUsers);
   const [showingActive, setShowingActive] = useState(initialShowingActive);
   const [loading, setLoading] = useState(false);
@@ -10,7 +10,7 @@ export default function UserPanel({ initialUsers = [], initialShowingActive = tr
     setLoading(true);
 
     try {
-      const response = await fetch(`http://localhost:4503/users?active=${nextStatus}`, {
+      const response = await fetch(`${THIS_URL}/api/users?activeUser=${nextStatus}`, {
         headers: {
           'Accept': 'application/json'
         }
@@ -22,7 +22,7 @@ export default function UserPanel({ initialUsers = [], initialShowingActive = tr
         throw new Error(data.message || `HTTP error! status: ${response.status}`);
       }
 
-      setUsers(Array.isArray(data.usersList) ? data.usersList : []);
+      setUsers(Array.isArray(data.data) ? data.data : []);
       setShowingActive(nextStatus);
     } catch (error) {
       console.error('Error while requesting users from the server:', error);

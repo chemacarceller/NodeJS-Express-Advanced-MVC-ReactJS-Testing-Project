@@ -5,7 +5,7 @@ import '../public/css/audioanalyzerAI.css';
 
 import '../public/js/audioanalyzerAI.js';
 
-function SystemPromptEditorView() {
+function AudioAnalyzerAIView() {
 
   const data = window.__INITIAL_DATA__ || {};
   if (data.title) document.title = data.title;
@@ -17,6 +17,6 @@ function SystemPromptEditorView() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <SystemPromptEditorView />
+    <AudioAnalyzerAIView />
   </React.StrictMode>
 );

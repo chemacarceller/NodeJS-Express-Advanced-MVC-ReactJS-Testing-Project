@@ -37,7 +37,7 @@ app.set('view cache', false);
 app.use(express.json());
 
 const THIS_HOST = process.env.THIS_HOST || '127.0.0.1';
-const THIS_PORT = process.env.THIS_PORT || '4503';
+const THIS_PORT = process.env.THIS_PORT || '4502';
 const THIS_URL = `http://${THIS_HOST}:${THIS_PORT}`; 
 
 const allowedOrigins = [...new Set([

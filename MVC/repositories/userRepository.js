@@ -20,6 +20,9 @@ class UserRepository {
 
 
   async findAll(activeUser = true) {
+
+    console.log("HHHHHHHHHHHH : " + activeUser);
+    
     return new Promise((resolve) => {
       setTimeout(() => {
         if (activeUser===true) {

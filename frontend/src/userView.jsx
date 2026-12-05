@@ -7,6 +7,10 @@ import UserPanel from "./components/users/UserPanel";
 import '../public/css/users.css';
 import '../public/js/users.js';
 
+const THIS_HOST = import.meta.env.VITE_THIS_HOST || '127.0.0.1';
+const THIS_PORT = import.meta.env.VITE_THIS_PORT || '4502';
+const THIS_URL = `http://${THIS_HOST}:${THIS_PORT}`;
+
 // Component : UserView
 function UserView() {
   
@@ -19,6 +23,7 @@ function UserView() {
     <UserPanel 
       initialUsers={data.usersList || []} 
       initialShowingActive={data.showingActive ?? true} 
+      THIS_URL={THIS_URL}
     />
   );
 }

@@ -15,23 +15,32 @@ router.use('/speechAI', speechAIRouter);
 const translatorAIRouter = require('./TranslatorAIRoute');
 router.use('/translatorAI', translatorAIRouter); 
 
-const systemprompteditorRouter = require('./SystemPromptEditorRoute');
-router.use('/systemprompteditor', systemprompteditorRouter); 
+const rollplayeditorRouter = require('./RollPlayEditorRoute');
+router.use('/rollplayeditor', rollplayeditorRouter); 
 
-const systemprompttestingAIRouter = require('./SystemPromptTestingAIRoute');
-router.use('/systemprompttestingAI', systemprompttestingAIRouter); 
+const rubriceditorRouter = require('./RubricEditorRoute');
+router.use('/rubriceditor', rubriceditorRouter); 
+
+const rollplayAIRouter = require('./RollPlayAIRoute');
+router.use('/rollplayAI', rollplayAIRouter); 
+
+const rubricAIRouter = require('./RubricAIRoute');
+router.use('/rubricAI', rubricAIRouter);
 
 const audioanalyzerAIRouter = require('./AudioAnalyzerAIRoute');
 router.use('/audioanalyzerAI', audioanalyzerAIRouter); 
+
+const pdfanalyzerAIRouter = require('./PDFAnalyzerAIRoute');
+router.use('/pdfanalyzerAI', pdfanalyzerAIRouter); 
+
+const imageanalyzerAIRouter = require('./ImageAnalyzerAIRoute');
+router.use('/imageanalyzerAI', imageanalyzerAIRouter); 
 
 const characterAIRouter = require('./CharacterAIRoute');
 router.use('/characterAI', characterAIRouter);
 
 const lightbulbAIRouter = require('./LightBulbAIRoute');
 router.use('/lightbulbAI', lightbulbAIRouter);
-
-const myrubricAIRouter = require('./MyRubricAIRoute');
-router.use('/myrubricAI', myrubricAIRouter);
 
 // The home route is handled via indexController.start
 const homeController = new HomeController();

@@ -1,8 +1,22 @@
+// Import for handling AJAX requests
+const UserService = require('../services/userService');
 const say = require('say');
 
 class ApiController {
 
     constructor() {
+        this.userService = new UserService();
+        this.getUsers = this.getUsers.bind(this);
+    }
+
+    async getUsers(req, res) {
+        try {
+            const activeOnly = req.query.activeUser === 'true';
+            const users = await this.userService.getUsersForList(activeOnly);
+            return res.status(200).json({ success: true, data: users });
+        } catch (error) {
+            return res.status(500).json({ success: false, error: error.message });
+        }
     }
 
     async reproduce(req, res) {
