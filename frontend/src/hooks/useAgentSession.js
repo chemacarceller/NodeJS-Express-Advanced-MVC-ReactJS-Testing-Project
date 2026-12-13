@@ -2,12 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import IAgent from '../../public/js/iAgent';
 import SpeechAgent from '../../public/js/speechAgent';
 
-export function useAgentSession({
-  storageKey = 'speechAID',
-  dbType = 'NormalDB',
-  systemPrompt = null,
-  modelParameters = null,
-} = {}) {
+export function useAgentSession({storageKey,dbType,systemPrompt,modelParameters,} = {}) {
   const [isReady, setIsReady] = useState(false);
   const [sessionId, setSessionId] = useState(null);
 

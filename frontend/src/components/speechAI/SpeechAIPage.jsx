@@ -4,7 +4,13 @@ import { SpeechToTextSection } from './SpeechToTextSection';
 import { TextToSpeechSection } from './TextToSpeechSection';
 
 export default function SpeechAIPage() {
-  const { isReady, sessionId, iAgent, speechAgent } = useAgentSession();
+
+  const { isReady, sessionId, iAgent, speechAgent } = useAgentSession({
+  storageKey = 'speechAID',
+  dbType = 'Normal',
+  systemPrompt = null,
+  modelParameters = null,
+});
 
   const [inputText, setInputText] = useState('');
   const [placeholder, setPlaceholder] = useState('Your dictated text will appear here...');
