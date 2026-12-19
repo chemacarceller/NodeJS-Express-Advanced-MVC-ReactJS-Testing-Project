@@ -2,14 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import IAgent from '../../public/js/iAgent';
 import SpeechAgent from '../../public/js/speechAgent';
 
-export function useAgentSession({storageKey,dbType,systemPrompt,modelParameters,} = {}) {
+export function useAgentSession({appName, storageKey, dbType, systemPrompt, modelParameters,} = {}) {
   const [isReady, setIsReady] = useState(false);
   const [sessionId, setSessionId] = useState(null);
 
   const iAgentRef = useRef(null);
   const speechAgentRef = useRef(null);
 
-  if (!iAgentRef.current) iAgentRef.current = new IAgent();
+  if (!iAgentRef.current) iAgentRef.current = new IAgent(appName);
   if (!speechAgentRef.current) speechAgentRef.current = new SpeechAgent();
 
   useEffect(() => {

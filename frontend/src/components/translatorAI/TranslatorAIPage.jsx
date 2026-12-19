@@ -27,8 +27,9 @@ const OUTPUT_LANGUAGES = [
 
 export default function TranslatorAIPage() {
   const { isReady, sessionId, iAgent, speechAgent } = useAgentSession({
+    appName: 'translatorAI',
     storageKey: 'translatorAID',
-    dbType: 'Simple',
+    dbType: 'ContextLess',
     systemPrompt: SYSTEM_PROMPT,
     modelParameters: MODEL_PARAMETERS,
   });

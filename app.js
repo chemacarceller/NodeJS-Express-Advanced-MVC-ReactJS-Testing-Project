@@ -4,12 +4,7 @@ require('dotenv').config();
 // Import Express.js, the most popular web framework for Node.js.
 const express = require('express');
 
-// Import the `cors` package, which is a middleware for Express used to enable and configure CORS
-// (Cross-Origin Resource Sharing).
-// For security reasons, web browsers enforce the "Same-Origin Policy" 
-// and block requests made from a domain or port different from that of the server.
-// By importing and using CORS in your server, you inform the browser which external origins 
-// are permitted to consume your API.
+// Import the `cors` package, which is a middleware for Express used to enable and configure CORS (Cross-Origin Resource Sharing).
 const cors = require('cors');
 
 // Import the native Node.js 'path' module, which contains tools for managing, combining, 
@@ -37,25 +32,57 @@ app.set("layout extractStyles", true);
 
 app.set('view cache', false);
 
-// Specifies the origins from which access to this REST API is permitted
-app.use(cors({
-    origin: '*', 
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
-
 
 // It is an Express middleware that allows your server to understand and process data received in JSON format.
 app.use(express.json());
+
+const THIS_HOST = process.env.THIS_HOST || '127.0.0.1';
+const THIS_PORT = process.env.THIS_PORT || '4501';
+const THIS_URL = `http://${THIS_HOST}:${THIS_PORT}`; 
+
+const allowedOrigins = [...new Set([
+    `http://localhost:${THIS_PORT}`,
+    `http://127.0.0.1:${THIS_PORT}`,
+    THIS_URL
+])];
+
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // It is an Express middleware that allows your server to understand and process data sent from native HTML forms.
 app.use(express.urlencoded({ extended: true }));
 
 // Serve static files (CSS, images, client-side JS) from the 'public' folder
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/audioanalyzerAI', express.static(path.join(__dirname, 'public')));
+app.use('/characterAI', express.static(path.join(__dirname, 'public')));
+app.use('/imageanalyzerAI', express.static(path.join(__dirname, 'public')));
+app.use('/lightbulbAI', express.static(path.join(__dirname, 'public')));
+app.use('/pdfanalyzerAI', express.static(path.join(__dirname, 'public')));
+app.use('/rollplayAI', express.static(path.join(__dirname, 'public')));
+app.use('/rollplayeditor', express.static(path.join(__dirname, 'public')));
+app.use('/rubricAI', express.static(path.join(__dirname, 'public')));
+app.use('/rubriceditor', express.static(path.join(__dirname, 'public')));
+app.use('/speechAI', express.static(path.join(__dirname, 'public')));
+app.use('/translatorAI', express.static(path.join(__dirname, 'public')));
+app.use('/users', express.static(path.join(__dirname, 'public')));
+app.use('/home', express.static(path.join(__dirname, 'public')));
+
 
 // We enable the template system (Layouts) to have a common base design.
 app.use(expressLayouts); 
+
+// To allow client-side code to access server-side variables
+// F5_CLOSE_SESSION is sent as a boolean—true, provided it is not implicitly false
+app.use((req, res, next) => {
+    res.locals.F5_CLOSE_SESSION = process.env.F5_CLOSE_SESSION !== 'false';
+    next();
+});
+
+app.use('/three', express.static(path.join(__dirname, 'node_modules/three')));
 
 // Loads and connects the main router (route aggregator from the routes folder)
 // The home route is managed via an WebRoutes.js file located within ./routes
@@ -65,33 +92,56 @@ app.use('/', WebRoutes);
 // The AJAX routes (classes that return res.json) managed via an ApiRoyes.js file located within ./routes
 const ApiRoutes = require('./routes/ApiRoutes');
 app.use('/api', ApiRoutes); 
+app.use('/audioanalyzerAI/api', ApiRoutes);
+app.use('/characterAI/api', ApiRoutes);
+app.use('/imageanalyzerAI/api', ApiRoutes);
+app.use('/lightbulbAI/api', ApiRoutes);
+app.use('/pdfanalyzerAI/api', ApiRoutes);
+app.use('/rollplayAI/api', ApiRoutes);
+app.use('/rollplayeditor/api', ApiRoutes);
+app.use('/rubricAI/api', ApiRoutes);
+app.use('/rubriceditor/api', ApiRoutes);
+app.use('/speechAI/api', ApiRoutes);
+app.use('/translatorAI/api', ApiRoutes);
+app.use('/users/api', ApiRoutes);
+app.use('/users/home', ApiRoutes);
 
 const ApiIAgentRoutes = require('./routes/ApiIAgentRoutes');
 app.use('/api/iagent', ApiIAgentRoutes); 
+app.use('/audioanalyzerAI/api/iagent', ApiIAgentRoutes);
+app.use('/characterAI/api/iagent', ApiIAgentRoutes);
+app.use('/imageanalyzerAI/api/iagent', ApiIAgentRoutes);
+app.use('/lightbulbAI/api/iagent', ApiIAgentRoutes);
+app.use('/pdfanalyzerAI/api/iagent', ApiIAgentRoutes);
+app.use('/rollplayAI/api/iagent', ApiIAgentRoutes);
+app.use('/rollplayeditor/api/iagent', ApiIAgentRoutes);
+app.use('/rubricAI/api/iagent', ApiIAgentRoutes);
+app.use('/rubriceditor/api/iagent', ApiIAgentRoutes);
+app.use('/speechAI/api/iagent', ApiIAgentRoutes);
+app.use('/translatorAI/api/iagent', ApiIAgentRoutes);
+app.use('/users/api/iagent', ApiIAgentRoutes);
+app.use('/home/api/iagent', ApiIAgentRoutes);
 
 const ApiAudioScribeRoutes = require('./routes/ApiAudioScribeRoutes');
 app.use('/api/audioscribe', ApiAudioScribeRoutes); 
+app.use('/audioanalyzerAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/characterAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/imageanalyzerAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/lightbulbAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/pdfanalyzerAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/rollplayAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/rollplayeditor/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/rubricAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/rubriceditor/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/speechAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/translatorAI/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/users/api/audioscribe', ApiAudioScribeRoutes);
+app.use('/home/api/audioscribe', ApiAudioScribeRoutes);
 
-// To have /react point directly to frontend/public:
-app.use('/react', express.static(path.join(__dirname, 'frontend', 'public')));
 
-// Servir tus archivos públicos habituales (CSS, imágenes, model.glb)
-app.use(express.static(path.join(__dirname, 'public')));
 
 // It serves to efficiently silence the automatic requests that web browsers make when looking for your website's icon (the favicon).
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-
-// NUEVA LÍNEA: Exponer la carpeta de Three.js de node_modules al navegador
-app.use('/three', express.static(path.join(__dirname, 'node_modules/three')));
-
-// To allow client-side code to access server-side variables
-// F5_CLOSE_SESSION is sent as a boolean—true, provided it is not implicitly false
-app.use((req, res, next) => {
-    res.locals.F5_CLOSE_SESSION = process.env.F5_CLOSE_SESSION !== 'false';
-    next();
-});
-
-
 
 // Temporary route to force the 500 error
 app.get('/force-error', (req, res, next) => {

@@ -6,10 +6,11 @@ import { TextToSpeechSection } from './TextToSpeechSection';
 export default function SpeechAIPage() {
 
   const { isReady, sessionId, iAgent, speechAgent } = useAgentSession({
-  storageKey = 'speechAID',
-  dbType = 'Normal',
-  systemPrompt = null,
-  modelParameters = null,
+  appName: 'speechAI',
+  storageKey: 'speechAID',
+  dbType: 'Normal',
+  systemPrompt: '',
+  modelParameters: {},
 });
 
   const [inputText, setInputText] = useState('');
